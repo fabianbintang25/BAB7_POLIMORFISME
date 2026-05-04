@@ -1,0 +1,41 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package BAB4.Enkapsulasi;
+
+public class KursiModel {
+
+    private String nomorKursi;
+    private String kelasBus;
+    private double hargaKursi;
+    private boolean statusTerpesan;
+
+    public KursiModel(String nomorKursi, String kelasBus, double hargaKursi) {
+        this.nomorKursi = nomorKursi;
+        this.kelasBus = kelasBus;
+        this.hargaKursi = hargaKursi;
+        this.statusTerpesan = false;
+    }
+
+    public String getNomorKursi() { return nomorKursi; }
+    public void setNomorKursi(String nomorKursi) { this.nomorKursi = nomorKursi; }
+
+    public String getKelasBus() { return kelasBus; }
+    public void setKelasBus(String kelasBus) { this.kelasBus = kelasBus; }
+
+    public double getHargaKursi() { return hargaKursi; }
+    public void setHargaKursi(double hargaKursi) { this.hargaKursi = hargaKursi; }
+
+    public boolean isStatusTerpesan() { return statusTerpesan; }
+    public void setStatusTerpesan(boolean statusTerpesan) {
+        this.statusTerpesan = statusTerpesan;
+    }
+
+    public String getInfoKursi() {
+        return "Kursi " + nomorKursi + " | Kelas: " + kelasBus +
+               " | Harga: Rp " + String.format("%.0f", hargaKursi) +
+               " | Status: " + (statusTerpesan ? "Terpesan" : "Tersedia");
+    }
+}
+
