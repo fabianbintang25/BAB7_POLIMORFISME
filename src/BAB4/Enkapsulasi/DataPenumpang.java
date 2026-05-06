@@ -28,5 +28,34 @@ public class DataPenumpang {
 
     String getKotaAsal() { return kotaAsal; }
     void setKotaAsal(String kotaAsal) { this.kotaAsal = kotaAsal; }
+    // ===== OVERLOADING: tampilData() =====
+
+public String tampilData() {
+    return "Nama: " + namaLengkap + " | KTP: " + nomorIdentitas + " | Telp: " + nomorTelepon;
+}
+
+public String tampilData(boolean showKTP) {
+    if (showKTP) {
+        return tampilData();
+    }
+    return "Nama: " + namaLengkap + " | Telp: " + nomorTelepon;
+}
+
+public String tampilData(String format) {
+    if (format.equalsIgnoreCase("lengkap")) {
+        return "Nama       : " + namaLengkap + "\n"
+             + "No. KTP    : " + nomorIdentitas + "\n"
+             + "No. Telepon: " + nomorTelepon;
+    }
+    return tampilData();
+}
+
+// ===== OVERRIDING: toString() dari Object =====
+@Override
+public String toString() {
+    return "DataPenumpang{nama=" + namaLengkap
+         + ", ktp=" + nomorIdentitas
+         + ", telp=" + nomorTelepon + "}";
+}
 }
 

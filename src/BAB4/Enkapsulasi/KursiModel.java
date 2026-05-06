@@ -10,6 +10,7 @@ public class KursiModel {
     private String kelasBus;
     private double hargaKursi;
     private boolean statusTerpesan;
+    private boolean tersedia;
 
     public KursiModel(String nomorKursi, String kelasBus, double hargaKursi) {
         this.nomorKursi = nomorKursi;
@@ -37,5 +38,30 @@ public class KursiModel {
                " | Harga: Rp " + String.format("%.0f", hargaKursi) +
                " | Status: " + (statusTerpesan ? "Terpesan" : "Tersedia");
     }
+    // ===== OVERLOADING: cekStatus() =====
+
+public String cekStatus() {
+    return "Kursi " + nomorKursi + " [" + kelasBus + "]: "
+         + (tersedia ? "Tersedia" : "Sudah Dipesan");
+}
+
+public String cekStatus(boolean showKelas) {
+    if (showKelas) {
+        return cekStatus();
+    }
+    return "Kursi " + nomorKursi + ": " + (tersedia ? "Tersedia" : "Sudah Dipesan");
+}
+
+public String cekStatus(String info) {
+    return cekStatus() + " | " + info;
+}
+
+// ===== OVERRIDING: toString() dari Object =====
+@Override
+public String toString() {
+    return "KursiModel{nomor=" + nomorKursi
+         + ", kelas=" + kelasBus
+         + ", status=" + (tersedia ? "Tersedia" : "Dipesan") + "}";
+}
 }
 
