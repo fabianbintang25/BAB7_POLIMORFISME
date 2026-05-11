@@ -4,11 +4,11 @@
  */
 package BUS_ONLINE;
 
-public class KursiModel {
+public abstract class KursiModel {
 
-    private String nomorKursi;
-    private String kelasBus;
-    private double hargaKursi;
+    protected String nomorKursi;
+    protected String kelasBus;
+    protected double hargaKursi;
     private boolean statusTerpesan;
     private boolean tersedia;
 
@@ -63,5 +63,6 @@ public String toString() {
          + ", kelas=" + kelasBus
          + ", status=" + (tersedia ? "Tersedia" : "Dipesan") + "}";
 }
+public abstract double hitungTotalHarga(int jumlahTiket);
 }
 
